@@ -200,6 +200,7 @@ var defaultValueMap = map[string]string{
 	"pia":                         "",
 	"externalTrafficInformEnable": "false",
 	"externalTrafficInformURI":    "",
+	"xrayFlowControl":             "false",
 	"restartXrayOnClientDisable":  "true",
 	"xrayOutboundTestUrl":         "https://www.google.com/generate_204",
 	"panelOutbound":               "",
@@ -504,6 +505,7 @@ func (s *SettingService) SetWarpUpdateInterval(val int) error {
 	return s.setInt("warpUpdateInterval", val)
 }
 
+func (s *SettingService) GetXrayFlowControl() (bool, error) { return s.getBool("xrayFlowControl") }
 func (s *SettingService) GetXrayConfigTemplate() (string, error) {
 	return s.getString("xrayTemplateConfig")
 }

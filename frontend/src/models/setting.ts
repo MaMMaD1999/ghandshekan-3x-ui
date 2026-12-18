@@ -63,6 +63,7 @@ export class AllSetting {
   subDomain = '';
   externalTrafficInformEnable = false;
   externalTrafficInformURI = '';
+  xrayFlowControl = false;
   restartXrayOnClientDisable = true;
   subCertFile = '';
   subKeyFile = '';

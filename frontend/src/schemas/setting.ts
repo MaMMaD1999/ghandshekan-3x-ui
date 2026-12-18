@@ -69,6 +69,7 @@ export const AllSettingSchema = z
     subDomain: z.string().optional(),
     externalTrafficInformEnable: z.boolean().optional(),
     externalTrafficInformURI: z.string().optional(),
+    xrayFlowControl: z.boolean().optional(),
     restartXrayOnClientDisable: z.boolean().optional(),
     subCertFile: z.string().optional(),
     subKeyFile: z.string().optional(),

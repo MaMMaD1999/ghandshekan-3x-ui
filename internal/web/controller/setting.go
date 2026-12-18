@@ -129,6 +129,7 @@ func (a *SettingController) updateSetting(c *gin.Context) {
 	}
 	allSetting := &form.AllSetting
 	oldTwoFactor, twoFactorErr := a.settingService.GetTwoFactorEnable()
+	oldFlow, _ := a.settingService.GetXrayFlowControl()
 	oldPanelOutbound, _ := a.settingService.GetPanelOutbound()
 	oldTgEnable, _ := a.settingService.GetTgbotEnabled()
 	oldTgToken, _ := a.settingService.GetTgBotToken()
@@ -161,7 +162,9 @@ func (a *SettingController) updateSetting(c *gin.Context) {
 			err = bumpErr
 		}
 	}
-	if err == nil && form.PanelOutbound != oldPanelOutbound {
+	if err == nil && form.XrayFlowControl != oldFlow {
+		err = a.xrayService.RestartXray(false)
+	} else if err == nil && form.PanelOutbound != oldPanelOutbound {
 		// The egress bridge lives in the generated config; reconcile the
 		// running core. One SOCKS inbound plus one routing rule — both
 		// hot-appliable, so this normally does not restart Xray.

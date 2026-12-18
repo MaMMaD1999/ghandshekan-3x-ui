@@ -130,9 +130,13 @@ function StatusLabel({ status, xrayState }: HealthProps) {
   return <span>{t(`pages.nodes.statusValues.${status || 'unknown'}`)}</span>;
 }
 
-function formatPct(p?: number): string {
+function formatPct(p?: number) {
   if (typeof p !== 'number' || Number.isNaN(p)) return '-';
-  return `${p.toFixed(1)}%`;
+  const level = p >= 90 ? 'critical' : p >= 75 ? 'warning' : 'normal';
+  return <span dir="ltr" data-load={level} style={level === 'normal' ? undefined : {
+    color: level === 'critical' ? 'var(--ant-color-error-text, #dc4446)' : 'var(--ant-color-warning-text, #cb8506)',
+    fontWeight: 700,
+  }}>{level === 'critical' ? '⚠ ' : ''}{p.toFixed(1)}%</span>;
 }
 
 function formatUptime(secs?: number): string {

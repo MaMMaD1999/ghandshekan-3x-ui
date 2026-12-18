@@ -639,6 +639,9 @@ func (p *process) Start() (err error) {
 	}
 
 	cmd := exec.CommandContext(context.Background(), GetBinaryPath(), "-c", configPath)
+	if p.config.FlowControl && runtime.GOOS == "linux" {
+		cmd.Env = flowEnvironment(os.Environ())
+	}
 	cmd.Stdout = p.logWriter
 	cmd.Stderr = p.logWriter
 

@@ -1318,6 +1318,8 @@
       "externalTrafficInformEnableDesc": "トラフィック更新ごとに外部 API に通知。",
       "externalTrafficInformURI": "外部トラフィック通知 URI",
       "externalTrafficInformURIDesc": "トラフィックの更新ごとに外部 API に通知します。",
+      "xrayFlowControl": "Xray flow control",
+      "xrayFlowControlDesc": "Use 512 KiB buffers and tune TCP on this server for existing and new inbounds. Changing this setting restarts Xray.",
       "restartXrayOnClientDisable": "クライアント無効化後に Xray を再起動",
       "restartXrayOnClientDisableDesc": "クライアントがサービス対象でなくなったとき（有効期限や通信量上限による自動無効化、または手動での無効化・削除）、接続を終わらせるため Xray を再起動します。",
       "fragment": "フラグメント",

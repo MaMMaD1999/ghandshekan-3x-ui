@@ -17,6 +17,7 @@ import (
 )
 
 type LocalDeps struct {
+	FlowControl    func() bool
 	APIPort        func() int
 	SetNeedRestart func()
 }
@@ -96,7 +97,13 @@ func (l *Local) AddInbound(_ context.Context, ib *model.Inbound) error {
 		}
 		return err
 	}
-	body, err := json.MarshalIndent(ib.GenXrayInboundConfig(), "", "  ")
+	generated := ib.GenXrayInboundConfig()
+	if l.deps.FlowControl != nil && l.deps.FlowControl() {
+		if err := xray.TuneInbound(generated); err != nil {
+			return err
+		}
+	}
+	body, err := json.MarshalIndent(generated, "", "  ")
 	if err != nil {
 		return err
 	}

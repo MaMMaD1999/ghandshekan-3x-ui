@@ -1318,6 +1318,8 @@
       "externalTrafficInformEnableDesc": "Informar a una API externa en cada actualización de tráfico.",
       "externalTrafficInformURI": "URI de información de tráfico externo",
       "externalTrafficInformURIDesc": "Las actualizaciones de tráfico se envían a este URI.",
+      "xrayFlowControl": "Xray flow control",
+      "xrayFlowControlDesc": "Use 512 KiB buffers and tune TCP on this server for existing and new inbounds. Changing this setting restarts Xray.",
       "restartXrayOnClientDisable": "Reiniciar Xray al desactivar un cliente",
       "restartXrayOnClientDisableDesc": "Cuando un cliente deja de atenderse — desactivado automáticamente por vencimiento o límite de tráfico, o desactivado o eliminado a mano — reiniciar Xray para que terminen sus conexiones activas.",
       "fragment": "Fragmentación",

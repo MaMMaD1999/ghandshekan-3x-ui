@@ -471,6 +471,15 @@ func (s *XrayService) GetXrayConfig() (*xray.Config, error) {
 		injectNodeEgresses(xrayConfig, nodes)
 	}
 
+	enabled, err := s.settingService.GetXrayFlowControl()
+	if err != nil {
+		return nil, err
+	}
+	if enabled {
+		if err = xrayConfig.ApplyFlowControl(); err != nil {
+			return nil, err
+		}
+	}
 	return xrayConfig, nil
 }
 
@@ -1412,7 +1421,7 @@ func (s *XrayService) RestartXray(isForce bool) error {
 			xrayState.holdBack(refused)
 			return fmt.Errorf("xray %s", refused)
 		}
-		if !isForce && !configUnchanged && s.tryHotApply(process, xrayConfig) {
+		if !isForce && !configUnchanged && process.GetConfig().FlowControl == xrayConfig.FlowControl && s.tryHotApply(process, xrayConfig) {
 			logger.Info("Xray config changes applied through the core API, no restart needed")
 			return nil
 		}

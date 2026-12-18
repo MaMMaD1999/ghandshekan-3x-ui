@@ -327,6 +327,17 @@ export default function GeneralTab({ allSetting, updateSetting }: GeneralTabProp
 
               <SettingListItem
                 paddings="small"
+                title={t('pages.settings.xrayFlowControl')}
+                description={t('pages.settings.xrayFlowControlDesc')}
+              >
+                <Switch
+                  checked={allSetting.xrayFlowControl}
+                  onChange={(v) => updateSetting({ xrayFlowControl: v })}
+                />
+              </SettingListItem>
+
+              <SettingListItem
+                paddings="small"
                 title={t('pages.settings.restartXrayOnClientDisable')}
                 description={t('pages.settings.restartXrayOnClientDisableDesc')}
               >
